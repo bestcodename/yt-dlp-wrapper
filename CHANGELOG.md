@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - TODO: proposals for duplicate playlist names, sample rates, `rekordbox.xml`, an XDJ passthrough format, a
   YouTube fallback for DRM tracks, ISO replacement, SoundCloud/YouTube pair sync and keeping exports off the Ventoy
   EFI partition
+- TODO 16: Rekordbox analysis speed measured on the notebook VM (16 vCPUs, ca. 13 tracks per minute)
 
 ## [0.10.4] - 2026-11-04
 

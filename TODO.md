@@ -108,7 +108,10 @@
        the analyser
     5. own analysis runs one track per core in parallel. Rekordbox analysed 2-3 tracks per minute on 2026-11-04 while
        the VM used about 2 of its 7 vCPUs (qemu at 190% on the 28-thread desktop), so the speedup is the main gain
-       of this route; it could also run during `playlists:sync` right after each download
+       of this route; it could also run during `playlists:sync` right after each download. On 2026-12-12 Rekordbox
+       7.2.14 in the notebook's `win11` VM (16 vCPUs, i9-13900HX) ran 8 analyses in parallel and analysed 136 fresh WAV
+       tracks (high precision, KEY, Phrase) at ca. 13 tracks per minute, so giving the VM more vCPUs may close most
+       of the gap (proposal, check on the desktop VM, ca. 10 minutes)
     6. approach: write PDB and ANLZ from the Deep Symmetry docs and check them with pyrekordbox; analyse with open-source
        tools (Beat This!, madmom or essentia for beats, libKeyFinder or essentia for key, own DSP for waveforms fitted
        against the stored ones); measure against Rekordbox's results on the same tracks (beats within 70 ms, BPM within
