@@ -115,7 +115,8 @@
     6. approach: write PDB and ANLZ from the Deep Symmetry docs and check them with pyrekordbox; analyse with open-source
        tools (Beat This!, madmom or essentia for beats, libKeyFinder or essentia for key, own DSP for waveforms fitted
        against the stored ones); measure against Rekordbox's results on the same tracks (beats within 70 ms, BPM within
-       0.1, key exact or related)
+       0.1, key exact or related), but take tempo and downbeat from tracks checked by ear, because Rekordbox gets both
+       wrong on some tracks (items 27 and 28)
     7. open question: which ANLZ tags the XDJ-RR reads, so the analysis covers those first
     8. keep the XDJ-RR at hand while working on this item, for a short real test cycle after each change: export a
        small test playlist, plug the stick into the XDJ-RR, check loading, waveform, beat grid, key and sync
@@ -207,3 +208,29 @@
     points: telling an original from a mix when no reliable tag exists, whether to place the
     originals in the same playlist or a separate `originals` one, and that bootlegs/VIPs may have no
     clean original online.
+
+27. usb:export (proposal) find and fix the tracks Rekordbox still analyses at the wrong tempo, mostly half. Seen on
+    2026-12-22: a track that should be above 200 BPM shows 100-something, and it is not the only one; the track names
+    were not noted. On 2026-11-13 the half tempos came from the Analysis Mode "Automatisch", which ignores the BPM
+    range. Mode "normal" with the range 128-255 brought ca. 23 tekno tracks to full tempo (LENZ 91.67 → 210.00).
+    1. List the BPM of every exported track (pyrekordbox on `export.pdb`, or Rekordbox's XML export) and flag the
+       suspects: below 128 BPM, a different BPM in the title, or an independent analyser (item 16) that finds the
+       double. Include the two leftovers of 2026-11-13, "XENROX- ENERGY 204" (136) and "Toktok & Moonraker -
+       Trampolin EP - Tokmoon (Ab)" (100.33), whose item was removed as resolved on 2026-11-14
+    2. Check the Analysis Mode and the BPM range in both VMs. The notebook ran with 108-215 on 2026-12-12, which would
+       put a track above 215 BPM at half tempo (220 as 110); its mode was not noted. Tracks analysed before the switch
+       to "normal" keep their old value until they are analysed again
+    3. Re-analyse the suspects, export their playlists again and compare the BPM list. Do not type the BPM into Grid
+       Edit, which changes the deck but not the track's BPM field
+
+28. usb:export (proposal) fix the beat grids whose 4-beat mark is 2 beats off. Seen on 2026-12-22 on lots of tracks: the
+    mark for the first beat of the bar sits on the third. The cause is not known, and the track names were not noted.
+    1. Measure the extent: read the beat numbers (1-4) from the `PQTZ` tag of the ANLZ files and compare them with the
+       downbeats Beat This! finds, after checking that tool by ear on ca. 20 tracks. Count offsets of 1, 2 and 3 beats
+       separately
+    2. Check whether the affected tracks are the ones with a wrong or corrected tempo (item 27). If so, fix the tempo
+       first, since a re-analysis writes a new grid
+    3. Pick the fix by the count: move the first beat by hand in Rekordbox's Grid Edit for a few tracks; for many,
+       write corrected grids through `rekordbox.xml` (`TEMPO` with `Battito`, item 19), after testing on one track that
+       a re-import replaces the existing grid, or through the own ANLZ files of item 16
+    4. Export again and check the mark on the XDJ-RR
