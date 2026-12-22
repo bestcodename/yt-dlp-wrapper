@@ -1,4 +1,4 @@
-1. usb:setup Mac counter-test for the non-Ventoy fresh MBR (ca. 10 Minuten). Since 0.10.2, scratch mode with Ventoy
+1. usb:setup Mac counter-test for the non-Ventoy fresh MBR. Since 0.10.2, scratch mode with Ventoy
    skipped writes a fresh MBR with one FAT32 LBA partition (type `0x0c`). Before that, a stick kept its old layout, and
    a MacBook did not recognize one such stick. The suspected cause, FAT32 behind partition type `0x07`, is unconfirmed.
    Set up one stick with `--install-ventoy no` and plug it into a Mac. If it mounts, the cause is confirmed. If it does
@@ -36,7 +36,7 @@
    defaulting to off
 
    the tracks below quality threshold report at the end uses the symfony console warning() function, but the list can
-   get long and the function adds line spacing, which makes it really unübersichtlich — especially since the group
+   get long and the function adds line spacing, which makes it really cluttered — especially since the group
    headings and the tracks have the same one-line spacing before and after, so there's no visual difference between
    them; additionally the "self made" indentation doesn't work when a line is too long and wraps around, which happens
    on many lines, making the group headings even harder to spot
@@ -111,7 +111,7 @@
        of this route; it could also run during `playlists:sync` right after each download. On 2026-12-12 Rekordbox
        7.2.14 in the notebook's `win11` VM (16 vCPUs, i9-13900HX) ran 8 analyses in parallel and analysed 136 fresh WAV
        tracks (high precision, KEY, Phrase) at ca. 13 tracks per minute, so giving the VM more vCPUs may close most
-       of the gap (proposal, check on the desktop VM, ca. 10 minutes)
+       of the gap (proposal, check on the desktop VM)
     6. approach: write PDB and ANLZ from the Deep Symmetry docs and check them with pyrekordbox; analyse with open-source
        tools (Beat This!, madmom or essentia for beats, libKeyFinder or essentia for key, own DSP for waveforms fitted
        against the stored ones); measure against Rekordbox's results on the same tracks (beats within 70 ms, BPM within
@@ -125,20 +125,17 @@
     silently overwrote the first. On 2026-11-13 the same happened to "Scheibensammlung" (SoundCloud 56 entries,
     then YouTube 55), so the Rekordbox export carried only the YouTube list until an alias was added. The check runs
     after the fetch phase, where `folder` is known for every playlist, and names both URLs and the `# alias:` fix
-    (ca. 25 Minuten)
 
 18. playlists:sync (proposal) resample WAV files outside 44.1, 48 and 96 kHz, which the XDJ-RR cannot play. On
     2026-11-04 one track at 44000 Hz (Tim Oskar, Serotonin) was skipped by the Rekordbox export. Delete its WAV and
     re-sync, so `AudioConverter` resamples it; Rekordbox may keep the old sample rate cached, so it needs a re-import
-    test (ca. 10 Minuten)
+    test
 
 19. playlists:sync (proposal) write a `rekordbox.xml` next to the M3U8 files. Rekordbox imports it as one library with
     all playlists, which sidesteps M3U parsing (the dropped `#` entries) and the per-playlist import dialogs
-    (ca. 2 Stunden)
 
 20. playlists:sync (proposal) add an XDJ passthrough format that keeps MP3/AAC/WAV/AIFF sources as they are and
     converts only what the XDJ-RR cannot play, such as FLAC or Opus, instead of converting every track to WAV
-    (ca. 1 Stunde 30 Minuten)
 
 21. playlists:sync (proposal) fall back to YouTube for SoundCloud tracks that fail with "This video is DRM protected".
     On 2026-11-13, 16 SoundCloud IDs (15 distinct tracks) failed this way, 8 of them by Androgyn Network. 6 were
@@ -147,13 +144,13 @@
     `ytsearch5:<artist> <title>`, prefers a "- Topic" channel, accepts only a duration within ±3 seconds, records the
     mapping so the search runs once per track, and writes the YouTube file into the SoundCloud playlist's M3U8 at the
     original position. The 10 replacements found on 2026-11-13 were added by hand to the YouTube counterparts listed
-    in `config/playlist-map.json` (see item 23), which the fallback can use as its first source (ca. 1 Stunde 30 Minuten)
+    in `config/playlist-map.json` (see item 23), which the fallback can use as its first source
 
 22. usb:setup (proposal) replace an older Debian live ISO in `--update` mode instead of adding the new one next to it.
     On 2026-11-13 an update from 13.5.0 to 13.7.0 left the 13.5.0 ISO (3.9 GiB) on the stick, and `writeVentoyJson()`
     in `src/UsbSetup/IsoPayloadManager.php` appended a second persistence entry for the same `persistence.dat`, so
     both ISOs booted into one persistence image. Remove other `debian-live-*.iso` files of the same variant after a
-    successful copy and replace their `ventoy.json` entries (ca. 25 Minuten)
+    successful copy and replace their `ventoy.json` entries
 
 23. playlists:sync (proposal) sync SoundCloud and YouTube playlist pairs both ways. `config/playlist-map.json` on the
     desktop holds the pairs (`pairs`, `youtube_only`, `youtube_excluded_non_music`), created on 2026-11-13 with 9
@@ -170,9 +167,43 @@
        `~/.config/todo-sync/google-client.json` (project `private-automation-511903`, YouTube Data API v3 enabled on
        2026-11-13), token `~/.config/youtube-playlists/google-token.json`; a playlist created seconds earlier answers
        `playlistItems.list` with 404 for a while
-    4. names of mapped pairs stay equal on both sides (ca. 4 Stunden)
+    4. names of mapped pairs stay equal on both sides
 
 24. usb:export (proposal) keep Rekordbox off the Ventoy EFI partition. Passed through to the win11 VM, the stick
     shows as E:VENTOY and F:VTOYEFI, and Rekordbox offers both as export targets. On 2026-11-13 one export went to F:
     and left a `PIONEER/rekordbox` library with an empty playlist on the 32 MB partition, removed by hand afterwards.
-    Remove the drive letter of VTOYEFI in the VM (`mountvol F: /D`) or note it in the export steps (ca. 5 Minuten)
+    Remove the drive letter of VTOYEFI in the VM (`mountvol F: /D`) or note it in the export steps
+
+25. usb:setup (proposal) prepare the stick for RRMODS on the XDJ-RR: the RAM-only mod loader and,
+    optionally, pre-baked stems and a staged firmware file. RRMODS (github.com/DJJohanLi/RRMODS
+    v1.1.0, GPLv3) needs the unit on stock firmware 1.08 and runs from a FAT32 stick, reverting on a
+    power-cycle.
+    1. Copy the pinned `autoexec.bin` and `RRMODS.txt` to the stick root, sha256-verified, behind a
+       `config/usb-setup.json` flag.
+    2. Firmware staging helper: fetch the official `XDJ-RR_v108.zip` from
+       downloads.support.alphatheta.com, verify the zip sha256 (c5c61a2f…eabcb), extract `XDJRR.UPD`
+       to the stick, and document the manual on-device update (powered off, no USB cable, hold USB1
+       STOP and RELOOP/EXIT while powering on, stick into USB1). Never auto-flash.
+    3. Stems: separate each track with Demucs (htdemucs), map to the OverCue roles (vocal, drums,
+       harmonics = bass + other, full-mix), resample to 44.1 kHz s16le, and write the OverCue
+       prepared-stems USB format (github.com/OverCue-gg/overcue-stems-format, MIT) under `CDJMODS/`.
+       Start with the simpler WAV roles (`page_codec: wav-44k1`) before the OVPGZ004 paged-FLAC
+       container, and validate the output with the format's own `verify_usb.py`. The
+       `PROVIDER_PROTOCOL.md` live-streaming path is out of scope.
+    4. The stems `index.json` is keyed by `export.pdb` track IDs and joined by `file_path`, so the
+       writer must reuse the IDs and paths of our own Rekordbox export. This depends on item 16;
+       until that lands, read the `export.pdb` Rekordbox wrote with pyrekordbox to key the index.
+    5. Relates to items 10 and 11 (per-controller format tables) and 20 (XDJ passthrough). Demucs is
+       GPU-heavy, so measure the per-track time before a batch.
+
+26. playlists:sync (proposal) when a SoundCloud track is itself a mix, mashup, bootleg, edit or
+    remix, find and optionally fetch the original source track(s) too. Many of the synced SoundCloud
+    sets are mixed or edited versions rather than the original recording. Detect the source from the
+    title (`<artist> - <title> (<name> Remix/Bootleg/Edit/VIP)`, `vs`, `mashup`, `ft.`/`feat.`) and
+    from an acoustic fingerprint (chromaprint/AcoustID -> MusicBrainz) to resolve the canonical
+    recording, then look it up with yt-dlp using the same "- Topic"/duration matching as items 21
+    and 23, reusing the fingerprint work already noted for item 16. A mashup resolves to several
+    originals, so the result is a list; record each mapping so the lookup runs once per track. Open
+    points: telling an original from a mix when no reliable tag exists, whether to place the
+    originals in the same playlist or a separate `originals` one, and that bootlegs/VIPs may have no
+    clean original online.
