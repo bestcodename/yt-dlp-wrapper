@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   EFI partition
 - TODO: proposals for RRMODS / XDJ-RR stems / firmware staging and for finding the originals of mixed SoundCloud tracks
 - TODO 16: Rekordbox analysis speed measured on the notebook VM (16 vCPUs, ca. 13 tracks per minute)
+- TODO: proposals for tracks analysed at half tempo and for beat grids whose 4-beat mark is 2 beats off; TODO 16
+  takes its tempo and downbeat reference from tracks checked by ear
 
 ## [0.10.4] - 2026-11-04
 
