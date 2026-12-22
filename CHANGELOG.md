@@ -6,7 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `LICENSE` (MIT)
+
 ### Changed
+
+- `TODO.md`: descriptions shortened
 
 - TODO: inline effort estimates removed and one German word fixed, by the user's request of 2026-12-22 (public repo)
 - TODO: proposals for duplicate playlist names, sample rates, `rekordbox.xml`, an XDJ passthrough format, a
