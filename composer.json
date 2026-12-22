@@ -1,6 +1,7 @@
 {
   "name": "bestcodename/yt-dlp-tools",
   "type": "project",
+  "license": "MIT",
   "version": "0.10.4",
   "require": {
     "php": ">=8.2",

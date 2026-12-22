@@ -164,10 +164,8 @@
        increase. Searching goes through yt-dlp, not `search.list` (100 units)
     2. SoundCloud writes: check whether SoundCloud accepts new API app registrations; the session token in
        `config/cookies.txt` works only against the internal `api-v2`, which is a workaround, not an API
-    3. YouTube access: OAuth scope `youtube` through `bestcodename/ai/scripts/google-oauth/google_oauth.py`, client
-       `~/.config/todo-sync/google-client.json` (project `private-automation-511903`, YouTube Data API v3 enabled on
-       2026-11-13), token `~/.config/youtube-playlists/google-token.json`; a playlist created seconds earlier answers
-       `playlistItems.list` with 404 for a while
+    3. YouTube access: OAuth scope `youtube` through the owner's Google client, YouTube Data API v3 enabled on
+       2026-11-13; a playlist created seconds earlier answers `playlistItems.list` with 404 for a while
     4. names of mapped pairs stay equal on both sides
 
 24. usb:export (proposal) keep Rekordbox off the Ventoy EFI partition. Passed through to the win11 VM, the stick

@@ -410,3 +410,9 @@ change the cache directory, downloads file, or other defaults.
 | YouTube: "n challenge solving failed" / "Requested format is not available" | Set `JS_RUNTIMES` (default `node`) in `.env` — YouTube requires a working JS runtime to solve its n-sig/EJS challenge |
 | Want to add a format later                                                  | Re-run with updated `FORMATS` — originals are cached, only new conversions run                                        |
 | USB device not found in container                                           | Run `ddev restart` — privileged mode is enabled via `.ddev/docker-compose.privileged.yaml`                            |
+
+---
+
+## License
+
+MIT, see [LICENSE](LICENSE).
