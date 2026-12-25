@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `.ddev/config.yaml`: `project_tld: ddev.site`, so the address does not depend on the global ddev configuration
 - `TODO.md`: descriptions shortened
 
 - TODO: inline effort estimates removed and one German word fixed, by the user's request of 2026-12-22 (public repo)
