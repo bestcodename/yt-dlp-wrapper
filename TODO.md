@@ -5,7 +5,18 @@
    not, look at the boot sector next (`mkfs.fat` options, sector size). Also open is whether Ventoy's own data
    partition, which is FAT32 behind type `0x07` as well, has the same problem on macOS.
 
-2. update project name description and url to something more fitting (e.g. DJ USB Tools)
+2. (high) update project name, description and url to something more fitting (e.g. DJ USB Tools). Asked for again on
+   2026-12-26, together with the README.
+    1. Today it has three names: `yt-dlp-wrapper` (GitHub), "yt-dlp Tools" (README) and `bestcodename/yt-dlp-tools`
+       (`composer.json`). None of them says USB stick or DJ.
+    2. The name goes through decision tables first: candidates, whether they are free on GitHub and Packagist, whether
+       they carry a foreign trademark, and what a visitor expects behind them.
+    3. The GitHub description names SoundCloud only. Add Spotify and YouTube, a `description` in `composer.json` and
+       GitHub topics.
+    4. README and description also mention the RRMODS install for the XDJ-RR. `usb:setup` cannot do it yet, so this
+       follows item 25.1.
+    5. GitHub redirects the old address after a rename. Links in other repositories, the git remotes and the local
+       folder still need the new name.
 
 3. usb:setup look into VentoyPlugson
     1. add ventoy theme install (e.g. dark theme, light theme) native theme is really bad
@@ -178,7 +189,7 @@
     v1.1.0, GPLv3) needs the unit on stock firmware 1.08 and runs from a FAT32 stick, reverting on a
     power-cycle.
     1. Copy the pinned `autoexec.bin` and `RRMODS.txt` to the stick root, sha256-verified, behind a
-       `config/usb-setup.json` flag.
+       `config/usb-setup.json` flag. Then name it in the README and the GitHub description (item 2).
     2. Firmware staging helper: fetch the official `XDJ-RR_v108.zip` from
        downloads.support.alphatheta.com, verify the zip sha256 (c5c61a2f…eabcb), extract `XDJRR.UPD`
        to the stick, and document the manual on-device update (powered off, no USB cable, hold USB1
